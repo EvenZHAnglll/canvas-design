@@ -1,5 +1,7 @@
 # Canvas screenshots
 
+For locating nodes and editing Canvas files before capturing them, read the [AI agent guide](ai-agent-guide.md).
+
 ## Export from the editor
 
 Use **Export PNG** in the bottom-right status controls, the camera icon in the editor title, or **Canvas Design: Export Screenshot** in the command palette. Choose a PNG destination in the save dialog.
@@ -17,10 +19,10 @@ The VSIX includes the screenshot script. The project being edited does not need 
 AI agents can find the installation automatically using the VS Code `code` CLI. On macOS/Linux, from the other project's root:
 
 ```sh
-node "$(code --locate-extension EvenSo.canvas-design)/scripts/capture-canvas.mjs" ./design.canvas
+node "$(code --locate-extension evenso.canvas-design)/scripts/capture-canvas.mjs" ./design.canvas
 ```
 
-Replace `./design.canvas` with the desired file. This lookup needs `code` on `PATH` and the same VS Code installation/profile that has Canvas Design installed; use the copy command for a custom installation. For VS Code Insiders, use `code-insiders` instead of `code`.
+Replace `./design.canvas` with the desired file. Use the lowercase extension ID because installation lookup is case-sensitive in some VS Code versions. This lookup needs `code` on `PATH` and the same VS Code installation/profile that has Canvas Design installed; use the copy command for a custom installation. For VS Code Insiders, use `code-insiders` instead of `code`.
 
 Alternatively, invoke the installed script by its absolute path. Pass the Canvas path relative to the terminal's current directory or as an absolute path, and pass the folder open in VS Code with `--workspace`. If omitted, the workspace defaults to the current directory. For source development with `examples/` open, the repository script still works:
 

@@ -1,0 +1,12 @@
+# Canvas Design
+
+> Canvas Design is a VS Code extension for reading and visually editing JSON Canvas files alongside AI agents. Extension ID: EvenSo.canvas-design. Use lowercase evenso.canvas-design with code --locate-extension.
+
+## Agent documentation
+
+- [AI agent guide](https://raw.githubusercontent.com/EvenZHAnglll/canvas-design/main/docs/ai-agent-guide.md): Start here to locate nodes by copied paths, edit JSON without losing data, work with styles and groups, and inspect real editor screenshots. Includes instructions for using this guide from another project.
+- [Screenshot automation](https://raw.githubusercontent.com/EvenZHAnglll/canvas-design/main/docs/screenshots.md): Terminal screenshot requests and the local workspace file protocol.
+- [Format and architecture](https://raw.githubusercontent.com/EvenZHAnglll/canvas-design/main/docs/design.md): JSON Canvas extensions and editor behavior.
+- [README](https://raw.githubusercontent.com/EvenZHAnglll/canvas-design/main/README.md): Installation, usage, and supported features.
+
+This index helps discovery; agents may need an explicit instruction to read the guide. Project-specific instructions still apply. This guide was added after v0.2.0; that release's VSIX does not contain an offline copy.

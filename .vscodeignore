@@ -8,4 +8,5 @@
 !dist/webview.js
 !dist/webview.css
 !scripts/capture-canvas.mjs
+!docs/ai-agent-guide.md
 !media/icon.png

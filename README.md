@@ -61,14 +61,20 @@ Text is plain text; Markdown rendering is not supported. Images fit within their
 
 HTML cards support static HTML elements, inline styles, `<style>` blocks, and scoped CSS, including media queries. Scripts, event handlers, navigation, embedded documents, SVG, images, external resources, CSS imports, and custom fonts are filtered out. Controls are display-only. Unsupported markup is preserved in the file but omitted from previews. Other Canvas readers show the fallback text; they may discard application extensions when saving.
 
-## Screenshots for AI agents
+## Working with AI agents
+
+Give your agent the [AI agent guide](docs/ai-agent-guide.md) or its [raw Markdown URL](https://raw.githubusercontent.com/EvenZHAnglll/canvas-design/main/docs/ai-agent-guide.md). It covers locating nodes from copied paths, editing Canvas JSON, preserving styles and groups, and verifying changes with editor screenshots. The guide includes a short instruction you can add to another project's `AGENTS.md`, plus offline-copy and handoff examples. [llms.txt](llms.txt) provides a documentation index.
+
+Future extension packages include `docs/ai-agent-guide.md` for offline reading from the installation directory; the published `0.2.0` package predates this file. Use the online guide or a project-local copy with that release.
+
+### Screenshots for AI agents
 
 Install Canvas Design and open any local project in VS Code. Right-click its `.canvas` file and choose **Canvas Design: Copy AI Screenshot Command**, or run that command from the palette. Paste the command into a terminal or give it to your AI agent. It includes the installed script, Canvas, and workspace paths, and works from any directory (macOS/Linux shells, or PowerShell on Windows).
 
 An agent can also locate the installed script automatically with the VS Code `code` CLI. From the project folder on macOS/Linux:
 
 ```sh
-node "$(code --locate-extension EvenSo.canvas-design)/scripts/capture-canvas.mjs" ./design.canvas
+node "$(code --locate-extension evenso.canvas-design)/scripts/capture-canvas.mjs" ./design.canvas
 ```
 
 The screenshot script is included in the VSIX; the target project does not need this repository or a script copy. Keep its workspace open in VS Code. `--workspace` must match an open folder; omit it when the current directory is that folder. The command waits for rendering and prints JSON containing the PNG `path`, pixel dimensions, and document version. The agent can then open that image. PNGs are kept in the workspace's `.canvas-design/screenshots/` directory.

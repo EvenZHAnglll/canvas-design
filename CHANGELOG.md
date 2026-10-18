@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add a standalone AI agent guide, cross-project instructions, and a documentation index; include the guide in future VSIX packages.
+- Use the lowercase extension ID in CLI installation-path lookup examples.
+
 ## 0.2.0
 
 - Add **Copy Node Path** to node context menus for sharing project-relative Canvas references and stable node IDs with AI agents.

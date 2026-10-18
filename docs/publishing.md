@@ -159,6 +159,7 @@ git status --short
 - [ ] 包含三个运行时 bundle：`extension.cjs`、`webview.js`、`webview.css`。
 - [ ] 包含 `scripts/capture-canvas.mjs`、`media/icon.png`。
 - [ ] 包含 README、CHANGELOG、MIT LICENSE 和 `THIRD_PARTY_NOTICES.txt`。
+- [ ] 包含 `docs/ai-agent-guide.md`，使其他项目的 agent 能离线读取使用指南。
 - [ ] VSIX 图标资产引用正确；README 的链接指向可访问的公开源码。
 - [ ] 不包含开发源码、source map、依赖目录、凭据、日志或生成的参考图。
 - [ ] 记录最终 VSIX 的 SHA-256；打包后没有产生尚未提交的许可证或文档变更。

@@ -30,6 +30,7 @@ try {
   await mkdir(path.join(staging, 'extension', 'dist'), { recursive: true });
   await mkdir(path.join(staging, 'extension', 'scripts'), { recursive: true });
   await mkdir(path.join(staging, 'extension', 'media'), { recursive: true });
+  await mkdir(path.join(staging, 'extension', 'docs'), { recursive: true });
   for (const file of [
     'package.json',
     'README.md',
@@ -40,6 +41,7 @@ try {
     'dist/webview.js',
     'dist/webview.css',
     'scripts/capture-canvas.mjs',
+    'docs/ai-agent-guide.md',
     manifest.icon,
   ]) {
     await copyFile(path.join(root, file), path.join(staging, 'extension', file));

@@ -1,0 +1,13 @@
+Generator: built-in ImageGen
+Final asset: media/icon.png
+Native dimensions: 1254 x 1254 PNG
+Original image: output/imagegen/canvas-design-icon-original.png
+Marketplace export: 512 x 512 PNG, metadata stripped and lossless PNG compression applied after resizing.
+
+Use case: logo-brand.
+Asset type: a finished square app icon for the VS Code Marketplace extension "Canvas Design", a visual editor for JSON Canvas files.
+Primary request: Design ONE distinctive, beautifully resolved icon that communicates an editable infinite canvas with connected cards. It must be bold and instantly readable in a 48px extension list.
+Design: a deep midnight-indigo square background with gently rounded corners, filling the square frame. In the center, create a compact geometric emblem from three substantial rounded rectangular canvas cards arranged as a clean open C silhouette, with one simple right-angle connector ending in a small circular node. The cards should read as tangible editable objects, with generous negative space between them; the connecting path is secondary. Use soft lavender and pale periwinkle solid card faces, with a restrained warm-white highlight and a small mint connection node. Confident shapes, exact alignment, balanced optical weight. A tiny offset dark-indigo shadow may separate overlapping cards, otherwise flat and crisp.
+Composition: one large centered emblem occupying about 70 percent of the frame, safe margins on all sides; direct front-facing view; icon artwork only.
+Palette: midnight indigo #19172D, lavender #B6A7EF, light lavender #E6DEFF, warm white #F7F5FF, mint #8AD7BF.
+Constraints: square image, polished vector-like edges, simple strong silhouette, very few visual elements, no fine details. No text, no letters, no wordmark, no code brackets, no pen or paintbrush, no sparkles, no product screenshot, no frame around the icon, no grid of variants, no mockup, no 3D perspective, no watermark.

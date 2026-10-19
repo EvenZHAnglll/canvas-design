@@ -9,4 +9,4 @@
 - [Format and architecture](https://raw.githubusercontent.com/EvenZHAnglll/canvas-design/main/docs/design.md): JSON Canvas extensions and editor behavior.
 - [README](https://raw.githubusercontent.com/EvenZHAnglll/canvas-design/main/README.md): Installation, usage, and supported features.
 
-This index helps discovery; agents may need an explicit instruction to read the guide. Project-specific instructions still apply. This guide was added after v0.2.0; that release's VSIX does not contain an offline copy.
+This index helps discovery; agents may need an explicit instruction to read the guide. Project-specific instructions still apply. The guide is bundled at docs/ai-agent-guide.md in extension packages starting with v0.2.1; v0.2.0 does not contain an offline copy.

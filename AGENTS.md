@@ -4,7 +4,7 @@ For tasks that read or edit Canvas documents rather than the extension implement
 
 ## Project Status & Scope
 
-Canvas Design is a VS Code extension for visually editing JSON Canvas files alongside code and AI agents. The current release is an early MVP (`0.2.0`), with shapes, text, groups, connections, image/file references, nested Canvas previews, an Outliner, and a properties inspector.
+Canvas Design is a VS Code extension for visually editing JSON Canvas files alongside code and AI agents. The current release is an early MVP (`0.2.1`), with shapes, text, groups, connections, image/file references, nested Canvas previews, an Outliner, and a properties inspector.
 
 Keep the extension identity (`EvenSo.canvas-design`), registered `canvasDesign.*` editor/command IDs, and `canvasDesign` file metadata stable when updating the Canvas Design display name.
 
@@ -67,11 +67,11 @@ Run commands from the repository root. Prerequisites: Node.js 22+, pnpm 10+, and
 
 Open this directory in VS Code and press **F5** with **Run Canvas Design** selected. The launch configuration builds first and opens `examples/` in an extension development window. Open `prototype.canvas` to exercise the editor. After code changes, rebuild (or use `pnpm watch`) and reload the development window.
 
-For normal VS Code windows, install the generated VSIX using **Extensions: Install from VSIX…** or `code --install-extension dist/canvas-design-0.2.0.vsix --force`, then reload the window. Default editor resolution relies on the installed extension's `customEditors` contribution (`priority: default`) and any `workbench.editorAssociations` overrides. Keep explicit JSON source opening available.
+For normal VS Code windows, install the generated VSIX using **Extensions: Install from VSIX…** or `code --install-extension dist/canvas-design-0.2.1.vsix --force`, then reload the window. Default editor resolution relies on the installed extension's `customEditors` contribution (`priority: default`) and any `workbench.editorAssociations` overrides. Keep explicit JSON source opening available.
 
 Browser tests require Chrome/Chromium and use `CHROME_EXECUTABLE` to override detection. Set `CANVAS_BROWSER_QA_PATH` to retain a PNG of the editor after the HTML regression checks.
 
-Marketplace uploads require a Microsoft account and ownership of the manifest's Publisher ID. Release 0.1.1 is published. Use CLI publishing with a verified VSIX, or Update in the existing Marketplace entry; see docs/publishing.md. `@vscode/vsce` is a development-only dependency and is not included in the extension. Its optional signing postinstall script is disabled because packaging and Marketplace uploads do not require local signing. `vscode:prepublish` rebuilds and regenerates third-party notices so official packaging includes current license texts.
+Marketplace uploads require a Microsoft account and ownership of the manifest's Publisher ID. Release 0.2.0 is published; 0.2.1 adds the bundled AI agent guide. Use CLI publishing with a verified VSIX, or Update in the existing Marketplace entry; see docs/publishing.md. `@vscode/vsce` is a development-only dependency and is not included in the extension. Its optional signing postinstall script is disabled because packaging and Marketplace uploads do not require local signing. `vscode:prepublish` rebuilds and regenerates third-party notices so official packaging includes current license texts.
 
 Integration tests require a desktop environment and a VS Code executable. The runner checks the default macOS app installation, otherwise uses `code` from `PATH`; set `VSCODE_EXECUTABLE` to an executable path to override detection. It uses a temporary profile, extensions directory, and copy of `examples/`, and stops the run after 90 seconds. Example: `VSCODE_EXECUTABLE="/path/to/code" pnpm test:integration`.
 
@@ -108,7 +108,7 @@ Integration tests require a desktop environment and a VS Code executable. The ru
 - Cover new behavior and bug regressions in the appropriate format, edit-session, hierarchy, path, or extension suite. Use descriptive behavior-based test names. No coverage threshold is configured.
 - Extension tests use `tests/vscode-mock.ts`; passing these tests does not establish actual Webview rendering or desktop interaction behavior.
 - Run `pnpm check` for application changes. Run real integration tests for changes affecting extension activation, Webview initialization, resource rendering, or source/preview synchronization when VS Code is available.
-- To validate the packaged extension in a separate project, run `pnpm package`, then `CANVAS_INTEGRATION_VSIX=dist/canvas-design-0.2.0.vsix pnpm test:integration`. This optional mode requires `unzip`, extracts the VSIX into the temporary test area, and launches that package's contents instead of the source checkout.
+- To validate the packaged extension in a separate project, run `pnpm package`, then `CANVAS_INTEGRATION_VSIX=dist/canvas-design-0.2.1.vsix pnpm test:integration`. This optional mode requires `unzip`, extracts the VSIX into the temporary test area, and launches that package's contents instead of the source checkout.
 - `tests/vscode.integration.ts` checks mounting the prototype, nested Canvas and image rendering, PNG export (including nonblank pixels), terminal screenshot requests, source/preview switching, external document edits, and invalid-JSON recovery. Set `CANVAS_SCREENSHOT_QA_PATH` to retain a test PNG for visual inspection. Manually verify drag/resize, connections, Outliner interactions, and inspector changes for affected UI behavior.
 - Report checks performed and any unavailable integration or manual validation. Documentation-only changes need relevant content and formatting checks, without rerunning unrelated application tests.
 

@@ -2,7 +2,7 @@
   "name": "canvas-design",
   "displayName": "Canvas Design",
   "description": "Edit JSON Canvas design files in VS Code, alongside your code and AI agent.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "EvenSo",
   "icon": "media/icon.png",
   "license": "MIT",

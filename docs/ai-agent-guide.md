@@ -1,6 +1,6 @@
 # Canvas Design：AI Agent 使用指南
 
-本指南供在用户项目中读取、创建和编辑 `.canvas` 文件的 AI agent 使用。适用于 Canvas Design `0.2.0` 的已实现功能。扩展标识为 `EvenSo.canvas-design`，VS Code CLI 定位安装目录时使用小写 `evenso.canvas-design`。
+本指南供在用户项目中读取、创建和编辑 `.canvas` 文件的 AI agent 使用。适用于 Canvas Design `0.2.0` 和 `0.2.1` 的已实现功能。扩展标识为 `EvenSo.canvas-design`，VS Code CLI 定位安装目录时使用小写 `evenso.canvas-design`。
 
 画布文件是 [JSON Canvas 1.0](https://jsoncanvas.org/spec/1.0/) JSON，直接用文件编辑工具修改即可。读取和编辑 JSON 不要求 VS Code 正在运行；查看插件渲染和请求截图需要本地 VS Code 打开目标项目，并启用 Canvas Design。终端截图还需要 Node.js，建议使用 22 或更新版本。
 
@@ -262,9 +262,9 @@ curl --fail --location --silent --show-error \
   --output .agents/canvas-design-guide.md
 ```
 
-### 从后续版本的插件安装目录读取
+### 从 0.2.1 及更新版本的插件安装目录读取
 
-后续打包会将本文件放在扩展安装目录的 `docs/ai-agent-guide.md`。插件根目录可通过 `code --locate-extension evenso.canvas-design` 查找，再用 agent 的文件读取工具打开该文件。无需克隆仓库，也不依赖网络。
+从 `0.2.1` 开始，插件包将本文件附带在扩展安装目录的 `docs/ai-agent-guide.md`。插件根目录可通过 `code --locate-extension evenso.canvas-design` 查找，再用 agent 的文件读取工具打开该文件。无需克隆仓库，也不依赖网络。
 
 已发布的 `0.2.0` VSIX 不包含本指南；若本地文件不存在，使用上面的在线链接或项目内副本。每次使用已安装版本附带的指南时，先读取同一目录的 `package.json` 确认插件版本。
 

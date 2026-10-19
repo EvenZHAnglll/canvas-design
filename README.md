@@ -65,7 +65,7 @@ HTML cards support static HTML elements, inline styles, `<style>` blocks, and sc
 
 Give your agent the [AI agent guide](docs/ai-agent-guide.md) or its [raw Markdown URL](https://raw.githubusercontent.com/EvenZHAnglll/canvas-design/main/docs/ai-agent-guide.md). It covers locating nodes from copied paths, editing Canvas JSON, preserving styles and groups, and verifying changes with editor screenshots. The guide includes a short instruction you can add to another project's `AGENTS.md`, plus offline-copy and handoff examples. [llms.txt](llms.txt) provides a documentation index.
 
-Future extension packages include `docs/ai-agent-guide.md` for offline reading from the installation directory; the published `0.2.0` package predates this file. Use the online guide or a project-local copy with that release.
+Starting with `0.2.1`, extension packages include `docs/ai-agent-guide.md` for offline reading from the installation directory. The `0.2.0` package predates this file; use the online guide or a project-local copy with that release.
 
 ### Screenshots for AI agents
 

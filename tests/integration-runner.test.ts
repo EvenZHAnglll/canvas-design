@@ -61,3 +61,15 @@ test('integration runner fails when VS Code exits without running any test', asy
   assert.notEqual(result.code, 0);
   assert.match(result.stderr, /no integration tests ran/i);
 });
+
+test('integration runner starts VS Code without the Wayland session variables', async () => {
+  const result = await runWithFakeVsCode('PASS: fake\n', {
+    WAYLAND_DISPLAY: 'wayland-0',
+    XDG_SESSION_TYPE: 'wayland',
+  });
+  assert.equal(result.code, 0);
+  assert.deepEqual(
+    { wayland: result.started?.wayland, session: result.started?.session },
+    { wayland: null, session: null },
+  );
+});

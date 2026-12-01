@@ -4,6 +4,7 @@ import { execFile } from 'node:child_process';
 import { chmod, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const runner = path.resolve('scripts/integration.mjs');
 
@@ -120,3 +121,14 @@ test(
     }
   },
 );
+
+test('VS Code detection picks the Linux app binary, not the code CLI that exits at once', async () => {
+  const { findVsCode } = await import(
+    pathToFileURL(path.resolve('scripts/vscode-executable.mjs')).href
+  );
+  const installed = new Set(['/usr/bin/code', '/usr/share/code/code']);
+  assert.equal(
+    await findVsCode('linux', {}, async (file: string) => installed.has(file)),
+    '/usr/share/code/code',
+  );
+});

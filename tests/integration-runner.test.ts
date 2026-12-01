@@ -1,0 +1,63 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { chmod, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+
+const runner = path.resolve('scripts/integration.mjs');
+
+// The fake VS Code records its arguments and display variables, then prints
+// the given output and exits 0 like a finished test run.
+async function runWithFakeVsCode(output: string, env: NodeJS.ProcessEnv = {}) {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'canvas-runner-test-'));
+  try {
+    const record = path.join(root, 'record.json');
+    const executable = path.join(root, 'code');
+    await writeFile(
+      executable,
+      `#!${process.execPath}
+require('node:fs').writeFileSync(${JSON.stringify(record)}, JSON.stringify({
+  argv: process.argv.slice(2),
+  wayland: process.env.WAYLAND_DISPLAY ?? null,
+  session: process.env.XDG_SESSION_TYPE ?? null,
+}));
+process.stdout.write(${JSON.stringify(output)});
+`,
+    );
+    await chmod(executable, 0o755);
+    const result = await new Promise<{ code: number | null; stdout: string; stderr: string }>(
+      (resolve) => {
+        execFile(
+          process.execPath,
+          [runner],
+          {
+            env: {
+              ...process.env,
+              XAUTHORITY: '/tmp/xvfb-run.fake/Xauthority',
+              ...env,
+              VSCODE_EXECUTABLE: executable,
+            },
+          },
+          (error, stdout, stderr) =>
+            resolve({ code: error ? ((error.code as number) ?? 1) : 0, stdout, stderr }),
+        );
+      },
+    );
+    let started: { argv: string[]; wayland: string | null; session: string | null } | undefined;
+    try {
+      started = JSON.parse(await readFile(record, 'utf8'));
+    } catch {
+      started = undefined;
+    }
+    return { ...result, started };
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}
+
+test('integration runner fails when VS Code exits without running any test', async () => {
+  const result = await runWithFakeVsCode('');
+  assert.notEqual(result.code, 0);
+  assert.match(result.stderr, /no integration tests ran/i);
+});

@@ -36,6 +36,11 @@ if (!process.env.VSCODE_EXECUTABLE && process.platform === 'darwin') {
     }
   }
 }
+// Without these variables VS Code cannot find a Wayland desktop and uses the
+// X display, which is the virtual one under xvfb-run.
+const env = { ...process.env };
+delete env.WAYLAND_DISPLAY;
+delete env.XDG_SESSION_TYPE;
 const child = spawn(
   executable,
   [
@@ -48,7 +53,7 @@ const child = spawn(
     '--skip-release-notes',
     path.join(root, 'workspace'),
   ],
-  { stdio: ['inherit', 'pipe', 'inherit'] },
+  { env, stdio: ['inherit', 'pipe', 'inherit'] },
 );
 // VS Code can exit 0 without loading the tests, so count the PASS lines.
 let passes = 0;

@@ -49,6 +49,7 @@ const child = spawn(
     `--extensionDevelopmentPath=${extensionPath}`,
     `--extensionTestsPath=${path.join(root, 'tests', 'index.cjs')}`,
     '--disable-extensions',
+    ...(process.platform === 'linux' ? ['--ozone-platform=x11'] : []),
     '--skip-welcome',
     '--skip-release-notes',
     path.join(root, 'workspace'),

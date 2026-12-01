@@ -1,5 +1,6 @@
 import { build } from 'esbuild';
 import { mkdtemp, cp, mkdir, rm, access } from 'node:fs/promises';
+import { constants } from 'node:fs';
 import { spawn, execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import path from 'node:path';
@@ -13,11 +14,31 @@ if (
   !onVirtualDisplay &&
   process.env.CANVAS_INTEGRATION_DESKTOP !== '1'
 ) {
-  console.error(
-    'Refusing to open the VS Code test window on your desktop. Install xvfb-run, ' +
-      'or set CANVAS_INTEGRATION_DESKTOP=1 to run on the desktop anyway.',
-  );
-  process.exit(1);
+  const xvfbRun = await findOnPath('xvfb-run');
+  if (!xvfbRun) {
+    console.error(
+      'Refusing to open the VS Code test window on your desktop. Install xvfb-run, ' +
+        'or set CANVAS_INTEGRATION_DESKTOP=1 to run on the desktop anyway.',
+    );
+    process.exit(1);
+  }
+  const rerun = spawn(xvfbRun, ['-a', process.execPath, ...process.argv.slice(1)], {
+    stdio: 'inherit',
+  });
+  rerun.once('exit', (code) => process.exit(code ?? 1));
+  await new Promise(() => {});
+}
+
+async function findOnPath(name) {
+  for (const directory of (process.env.PATH ?? '').split(path.delimiter)) {
+    const candidate = path.join(directory, name);
+    try {
+      await access(candidate, constants.X_OK);
+      return candidate;
+    } catch {
+      /* Try the next directory. */
+    }
+  }
 }
 
 const root = await mkdtemp(path.join(os.tmpdir(), 'canvas-design-integration-'));

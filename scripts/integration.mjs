@@ -5,6 +5,7 @@ import { spawn, execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import path from 'node:path';
 import os from 'node:os';
+import { findVsCode } from './vscode-executable.mjs';
 
 // xvfb-run gives each run a private auth file under its temp folder. Any other
 // display is the user's desktop, where the test window and clipboard are real.
@@ -41,6 +42,7 @@ async function findOnPath(name) {
   }
 }
 
+const executable = await findVsCode();
 const root = await mkdtemp(path.join(os.tmpdir(), 'canvas-design-integration-'));
 await mkdir(path.join(root, 'tests'));
 await cp('examples', path.join(root, 'workspace'), { recursive: true });
@@ -58,19 +60,6 @@ if (process.env.CANVAS_INTEGRATION_VSIX) {
   await promisify(execFile)('unzip', ['-q', archive, '-d', path.join(root, 'package')]);
   extensionPath = path.join(root, 'package', 'extension');
   console.log('Testing the packaged VSIX contents in a separate workspace.');
-}
-let executable = process.env.VSCODE_EXECUTABLE ?? 'code';
-if (!process.env.VSCODE_EXECUTABLE && process.platform === 'darwin') {
-  for (const name of ['Code', 'Electron']) {
-    const candidate = `/Applications/Visual Studio Code.app/Contents/MacOS/${name}`;
-    try {
-      await access(candidate);
-      executable = candidate;
-      break;
-    } catch {
-      /* Use the CLI if the default app is absent. */
-    }
-  }
 }
 // Without these variables VS Code cannot find a Wayland desktop and uses the
 // X display, which is the virtual one under xvfb-run.

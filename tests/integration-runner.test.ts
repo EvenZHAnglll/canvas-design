@@ -82,3 +82,17 @@ test(
     assert.ok(result.started?.argv.includes('--ozone-platform=x11'));
   },
 );
+
+test(
+  'integration runner refuses to open VS Code on the desktop when xvfb-run is missing',
+  { skip: process.platform !== 'linux' },
+  async () => {
+    const result = await runWithFakeVsCode('PASS: fake\n', {
+      XAUTHORITY: '/run/user/1000/.Xauthority',
+      PATH: '/nonexistent',
+    });
+    assert.notEqual(result.code, 0);
+    assert.match(result.stderr, /xvfb-run/);
+    assert.equal(result.started, undefined);
+  },
+);

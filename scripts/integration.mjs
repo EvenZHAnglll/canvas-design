@@ -48,8 +48,17 @@ const child = spawn(
     '--skip-release-notes',
     path.join(root, 'workspace'),
   ],
-  { stdio: 'inherit' },
+  { stdio: ['inherit', 'pipe', 'inherit'] },
 );
+// VS Code can exit 0 without loading the tests, so count the PASS lines.
+let passes = 0;
+let pending = '';
+child.stdout.on('data', (chunk) => {
+  process.stdout.write(chunk);
+  const lines = (pending + chunk).split('\n');
+  pending = lines.pop();
+  passes += lines.filter((line) => line.startsWith('PASS:')).length;
+});
 let expired = false;
 const timer = setTimeout(() => {
   expired = true;
@@ -59,11 +68,14 @@ let result;
 try {
   result = await new Promise((resolve, reject) => {
     child.once('error', reject);
-    child.once('exit', (code) => resolve(code ?? 1));
+    child.once('close', (code) => resolve(code ?? 1));
   });
 } finally {
   clearTimeout(timer);
   await rm(root, { recursive: true, force: true });
 }
+if (pending.startsWith('PASS:')) passes++;
 if (expired) console.error('VS Code integration run exceeded 90 seconds.');
-process.exit(expired ? 1 : result);
+else if (result === 0 && passes === 0)
+  console.error('No integration tests ran: VS Code exited without a PASS line.');
+process.exit(expired || passes === 0 ? 1 : result);

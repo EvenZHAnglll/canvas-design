@@ -96,3 +96,27 @@ test(
     assert.equal(result.started, undefined);
   },
 );
+
+test(
+  'integration runner reruns itself under xvfb-run when it starts on the desktop',
+  { skip: process.platform !== 'linux' },
+  async () => {
+    const bin = await mkdtemp(path.join(os.tmpdir(), 'canvas-runner-bin-'));
+    try {
+      // The fake xvfb-run drops its -a flag and sets the auth file a real one sets.
+      await writeFile(
+        path.join(bin, 'xvfb-run'),
+        '#!/bin/sh\nshift\nXAUTHORITY=/tmp/xvfb-run.fake/Xauthority exec "$@"\n',
+      );
+      await chmod(path.join(bin, 'xvfb-run'), 0o755);
+      const result = await runWithFakeVsCode('PASS: fake\n', {
+        XAUTHORITY: '/run/user/1000/.Xauthority',
+        PATH: `${bin}:/usr/bin:/bin`,
+      });
+      assert.equal(result.code, 0);
+      assert.ok(result.started);
+    } finally {
+      await rm(bin, { recursive: true, force: true });
+    }
+  },
+);

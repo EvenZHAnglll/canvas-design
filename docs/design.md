@@ -51,7 +51,9 @@ HTML 是编辑器中的独立类别，但保存为标准 `text` 节点。`text` 
 
 嵌套 Canvas 的 SVG foreignObject 使用相同渲染器。截图先将每个实际 HTML 预览栅格化为有尺寸限制的 PNG，再放进画布的离屏副本，避免 Shadow DOM 在复制或 SVG 序列化时丢失；不改变实时视口。
 
-`pnpm test:browser` 使用临时 Chrome/Chromium 配置和私有调试管道验证内容过滤、样式隔离、创建、属性编辑、源码同步、撤销重做、嵌套显示和 PNG 像素。可用 `CHROME_EXECUTABLE` 指定浏览器，`CANVAS_BROWSER_QA_PATH` 保留编辑器 UI 截图；该检查与 `pnpm check`、真实 VS Code 集成测试分别运行。
+`pnpm test:browser` 使用临时 Chrome/Chromium 配置和私有调试管道验证内容过滤、样式隔离、创建、属性编辑、源码同步、撤销重做、嵌套显示和 PNG 像素。浏览器总以 headless 模式运行，优先使用 Google Chrome（snap 版 Chromium 在 headless 下不返回结果）；可用 `CHROME_EXECUTABLE` 指定浏览器，`CANVAS_BROWSER_QA_PATH` 保留编辑器 UI 截图；该检查与 `pnpm check`、真实 VS Code 集成测试分别运行。
+
+`pnpm test:integration` 启动 VS Code 应用本体，不用 `code` 命令（它会立即退出，测试实际未运行）。在 Linux 上，运行器不在 `xvfb-run` 虚拟显示中时会自动用 `xvfb-run -a` 重新运行自己；子进程去掉 `WAYLAND_DISPLAY` 和 `XDG_SESSION_TYPE`，并加 `--ozone-platform=x11`，避免测试窗口出现在用户桌面并读取真实剪贴板。没有 `xvfb-run` 时拒绝运行，除非设置 `CANVAS_INTEGRATION_DESKTOP=1`。VS Code 退出时没有任何 `PASS` 行即判为失败。
 
 ## 编辑器架构
 

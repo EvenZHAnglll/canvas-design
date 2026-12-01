@@ -85,7 +85,7 @@ Screenshots contain the full canvas without editor controls, at up to 2× resolu
 
 Building requires Node.js **22+** and pnpm **10+**. Clone this repository, run `pnpm install --frozen-lockfile`, and press **F5** in VS Code with **Run Canvas Design** selected. Open `prototype.canvas` in the development window. After changes, run `pnpm build` and reload that window, or use `pnpm watch` while developing.
 
-Run `pnpm check` before submitting a change. `pnpm test:integration` also checks the extension in a real desktop VS Code window. Architecture and file-format notes are in [docs/design.md](docs/design.md).
+Run `pnpm check` before submitting a change. `pnpm test:integration` also checks the extension in a real VS Code window; on Linux it uses a virtual `xvfb-run` display. Architecture and file-format notes are in [docs/design.md](docs/design.md).
 
 For each Marketplace release, follow the [release SOP](docs/publishing.md).
 

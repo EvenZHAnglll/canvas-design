@@ -1,9 +1,10 @@
 import { build } from 'esbuild';
-import { access, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { findChrome } from './chrome-executable.mjs';
 
 const root = await mkdtemp(path.join(os.tmpdir(), 'canvas-browser-'));
 let browser;
@@ -22,24 +23,7 @@ try {
     path.join(root, 'index.html'),
     `<!doctype html><html><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'self' 'unsafe-inline'; script-src 'nonce-browser-test';"><link rel="stylesheet" href="test.css"></head><body><div id="app"></div><pre id="result">RUNNING</pre><script nonce="browser-test">window.addEventListener('error', event => document.getElementById('result').textContent = 'FAIL: ' + event.message);</script><script nonce="browser-test" src="test.js"></script></body></html>`,
   );
-  let executable = process.env.CHROME_EXECUTABLE;
-  if (!executable) {
-    const candidates =
-      process.platform === 'darwin'
-        ? ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome']
-        : ['/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome'];
-    for (const candidate of candidates) {
-      try {
-        await access(candidate);
-        executable = candidate;
-        break;
-      } catch {
-        /* Try the next browser. */
-      }
-    }
-  }
-  if (!executable)
-    throw new Error('Chrome/Chromium is required. Set CHROME_EXECUTABLE to its executable path.');
+  const executable = await findChrome();
   browser = spawn(
     executable,
     [

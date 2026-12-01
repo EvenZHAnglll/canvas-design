@@ -73,3 +73,12 @@ test('integration runner starts VS Code without the Wayland session variables', 
     { wayland: null, session: null },
   );
 });
+
+test(
+  'integration runner forces VS Code onto the X11 display on Linux',
+  { skip: process.platform !== 'linux' },
+  async () => {
+    const result = await runWithFakeVsCode('PASS: fake\n');
+    assert.ok(result.started?.argv.includes('--ozone-platform=x11'));
+  },
+);

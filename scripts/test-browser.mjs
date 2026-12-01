@@ -8,6 +8,8 @@ import { findChrome } from './chrome-executable.mjs';
 
 const root = await mkdtemp(path.join(os.tmpdir(), 'canvas-browser-'));
 let browser;
+let closed;
+let closing = false;
 try {
   await build({
     entryPoints: ['tests/html-preview.browser.ts'],
@@ -40,6 +42,9 @@ try {
     ],
     { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] },
   );
+  // Chrome's helper processes share its stderr pipe and still write to the
+  // profile after the main process exits. 'close' waits for all of them.
+  closed = new Promise((resolve) => browser.once('close', resolve));
   // Use a private debugging pipe rather than a listening network port. Poll in
   // real time: virtual-time dumping can starve screenshot animation frames.
   const pending = new Map();
@@ -182,11 +187,13 @@ try {
     const screenshot = await call('Page.captureScreenshot', { format: 'png' }, sessionId);
     await writeFile(process.env.CANVAS_BROWSER_QA_PATH, Buffer.from(screenshot.data, 'base64'));
   }
+  closing = true;
   await call('Browser.close');
 } finally {
-  if (browser && browser.exitCode === null && browser.signalCode === null) {
-    browser.kill('SIGTERM');
-    await new Promise((resolve) => browser.once('exit', resolve));
+  if (browser) {
+    if (!closing && browser.exitCode === null && browser.signalCode === null)
+      browser.kill('SIGTERM');
+    await closed;
   }
   await rm(root, { recursive: true, force: true });
 }

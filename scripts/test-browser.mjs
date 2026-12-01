@@ -1,12 +1,15 @@
 import { build } from 'esbuild';
-import { access, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { findChrome } from './chrome-executable.mjs';
 
 const root = await mkdtemp(path.join(os.tmpdir(), 'canvas-browser-'));
 let browser;
+let closed;
+let closing = false;
 try {
   await build({
     entryPoints: ['tests/html-preview.browser.ts'],
@@ -22,24 +25,7 @@ try {
     path.join(root, 'index.html'),
     `<!doctype html><html><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'self' 'unsafe-inline'; script-src 'nonce-browser-test';"><link rel="stylesheet" href="test.css"></head><body><div id="app"></div><pre id="result">RUNNING</pre><script nonce="browser-test">window.addEventListener('error', event => document.getElementById('result').textContent = 'FAIL: ' + event.message);</script><script nonce="browser-test" src="test.js"></script></body></html>`,
   );
-  let executable = process.env.CHROME_EXECUTABLE;
-  if (!executable) {
-    const candidates =
-      process.platform === 'darwin'
-        ? ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome']
-        : ['/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome'];
-    for (const candidate of candidates) {
-      try {
-        await access(candidate);
-        executable = candidate;
-        break;
-      } catch {
-        /* Try the next browser. */
-      }
-    }
-  }
-  if (!executable)
-    throw new Error('Chrome/Chromium is required. Set CHROME_EXECUTABLE to its executable path.');
+  const executable = await findChrome();
   browser = spawn(
     executable,
     [
@@ -56,6 +42,9 @@ try {
     ],
     { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] },
   );
+  // Chrome's helper processes share its stderr pipe and still write to the
+  // profile after the main process exits. 'close' waits for all of them.
+  closed = new Promise((resolve) => browser.once('close', resolve));
   // Use a private debugging pipe rather than a listening network port. Poll in
   // real time: virtual-time dumping can starve screenshot animation frames.
   const pending = new Map();
@@ -198,11 +187,13 @@ try {
     const screenshot = await call('Page.captureScreenshot', { format: 'png' }, sessionId);
     await writeFile(process.env.CANVAS_BROWSER_QA_PATH, Buffer.from(screenshot.data, 'base64'));
   }
+  closing = true;
   await call('Browser.close');
 } finally {
-  if (browser && browser.exitCode === null && browser.signalCode === null) {
-    browser.kill('SIGTERM');
-    await new Promise((resolve) => browser.once('exit', resolve));
+  if (browser) {
+    if (!closing && browser.exitCode === null && browser.signalCode === null)
+      browser.kill('SIGTERM');
+    await closed;
   }
   await rm(root, { recursive: true, force: true });
 }

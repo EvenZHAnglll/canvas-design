@@ -190,7 +190,7 @@ code --install-extension "$canvas_release_vsix" --force
 - [ ] 执行 **Copy AI Screenshot Command**，在项目终端确认能生成 PNG。
 - [ ] UI 改动检查浅色、深色和高对比主题。
 
-没有桌面环境时，记录自动集成测试不可用，并在有桌面的机器完成相关人工验证。
+没有 VS Code 或 `xvfb-run` 时，记录自动集成测试不可用，并在有桌面的机器完成相关人工验证。
 不能仅凭单元测试宣称 Webview 或桌面交互验证通过。
 
 验证后再次确认包没有变化：

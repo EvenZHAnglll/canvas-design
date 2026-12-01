@@ -5,6 +5,21 @@ import { promisify } from 'node:util';
 import path from 'node:path';
 import os from 'node:os';
 
+// xvfb-run gives each run a private auth file under its temp folder. Any other
+// display is the user's desktop, where the test window and clipboard are real.
+const onVirtualDisplay = /\/xvfb-run\.[^/]+\/Xauthority$/.test(process.env.XAUTHORITY ?? '');
+if (
+  process.platform === 'linux' &&
+  !onVirtualDisplay &&
+  process.env.CANVAS_INTEGRATION_DESKTOP !== '1'
+) {
+  console.error(
+    'Refusing to open the VS Code test window on your desktop. Install xvfb-run, ' +
+      'or set CANVAS_INTEGRATION_DESKTOP=1 to run on the desktop anyway.',
+  );
+  process.exit(1);
+}
+
 const root = await mkdtemp(path.join(os.tmpdir(), 'canvas-design-integration-'));
 await mkdir(path.join(root, 'tests'));
 await cp('examples', path.join(root, 'workspace'), { recursive: true });
